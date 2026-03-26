@@ -1,0 +1,30 @@
+[Unit]
+Description=PingDB - Speedtest Scheduler with Local Database
+Documentation=https://github.com/yourusername/pingdb
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pingdb
+WorkingDirectory=/opt/pingdb
+ExecStart=/opt/pingdb/venv/bin/python3 -m src
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+Environment="PYTHONUNBUFFERED=1"
+
+# Resource limits
+MemoryLimit=512M
+CPUQuota=50%
+
+# Security
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/pingdb/data /opt/pingdb/logs
+
+[Install]
+WantedBy=multi-user.target

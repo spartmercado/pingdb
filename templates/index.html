@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PingDB - Speedtest Monitor</title>
+    <script src="https://cdn.plot.ly/plotly-2.26.0.min.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-content">
+          <h1>📊 PingDB</h1>
+          <p class="subtitle">Speedtest Monitor & Network Performance Tracker</p>
+        </div>
+        <div class="header-info">
+          <span id="last-updated" class="last-updated">Loading...</span>
+          <button id="refresh-btn" class="refresh-btn">🔄 Refresh</button>
+        </div>
+      </header>
+
+      <!-- Status Widget -->
+      <section class="status-widget">
+        <div class="stat-card loading" id="download-card">
+          <div class="stat-value">--</div>
+          <div class="stat-label">Download (Mbps)</div>
+          <div class="stat-sub">Current</div>
+        </div>
+
+        <div class="stat-card loading" id="upload-card">
+          <div class="stat-value">--</div>
+          <div class="stat-label">Upload (Mbps)</div>
+          <div class="stat-sub">Current</div>
+        </div>
+
+        <div class="stat-card loading" id="ping-card">
+          <div class="stat-value">--</div>
+          <div class="stat-label">Ping (ms)</div>
+          <div class="stat-sub">Current</div>
+        </div>
+
+        <div class="stat-card loading" id="tests-card">
+          <div class="stat-value">--</div>
+          <div class="stat-label">Total Tests</div>
+          <div class="stat-sub">All Time</div>
+        </div>
+      </section>
+
+      <!-- Charts Section -->
+      <section class="charts-section">
+        <!-- Download/Upload Trend -->
+        <div class="chart-container">
+          <div class="chart-header">
+            <h2>Speed Trends</h2>
+            <div class="chart-controls">
+              <button class="period-btn active" data-days="1">1D</button>
+              <button class="period-btn" data-days="7">1W</button>
+              <button class="period-btn" data-days="30">1M</button>
+            </div>
+          </div>
+          <div id="chart-speeds" class="chart-placeholder">Loading chart...</div>
+        </div>
+
+        <!-- Ping Trend -->
+        <div class="chart-container">
+          <div class="chart-header">
+            <h2>Latency Trend</h2>
+          </div>
+          <div id="chart-ping" class="chart-placeholder">Loading chart...</div>
+        </div>
+      </section>
+
+      <!-- Statistics Section -->
+      <section class="stats-section">
+        <div class="stats-container">
+          <h2>Statistics (Last 7 Days)</h2>
+          <div class="stats-grid">
+            <div class="stats-item">
+              <div class="stats-metric">
+                <span class="metric-label">Avg Download</span>
+                <span class="metric-value" id="stat-avg-download">--</span>
+              </div>
+              <div class="stats-metric">
+                <span class="metric-label">Min / Max</span>
+                <span class="metric-value" id="stat-minmax-download">-- / --</span>
+              </div>
+            </div>
+
+            <div class="stats-item">
+              <div class="stats-metric">
+                <span class="metric-label">Avg Upload</span>
+                <span class="metric-value" id="stat-avg-upload">--</span>
+              </div>
+              <div class="stats-metric">
+                <span class="metric-label">Min / Max</span>
+                <span class="metric-value" id="stat-minmax-upload">-- / --</span>
+              </div>
+            </div>
+
+            <div class="stats-item">
+              <div class="stats-metric">
+                <span class="metric-label">Avg Ping</span>
+                <span class="metric-value" id="stat-avg-ping">--</span>
+              </div>
+              <div class="stats-metric">
+                <span class="metric-label">Min / Max</span>
+                <span class="metric-value" id="stat-minmax-ping">-- / --</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Results Table -->
+      <section class="results-section">
+        <h2>Recent Results</h2>
+        <div class="table-wrapper">
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Download (Mbps)</th>
+                <th>Upload (Mbps)</th>
+                <th>Ping (ms)</th>
+                <th>Server</th>
+              </tr>
+            </thead>
+            <tbody id="results-tbody">
+              <tr>
+                <td colspan="5" class="loading-cell">Loading results...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <p>PingDB v1.0 | Network Speed Monitor</p>
+      </footer>
+    </div>
+
+    <!-- Error Toast -->
+    <div id="error-toast" class="toast error"></div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay"></div>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+  </body>
+</html>
